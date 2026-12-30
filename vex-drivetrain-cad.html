@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to CAD a VEX Drivetrain, Step by Step | ForgeCAD</title>
+  <meta name="description" content="CAD a four-motor VEX V5 drivetrain step by step: the gear ratio, which gears line up with VEX holes, every part and hole position, and what to check.">
+  <link rel="canonical" href="https://yl-loaf.github.io/forgecad-site/vex-drivetrain-cad.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ForgeCAD">
+  <meta property="og:title" content="How to CAD a VEX drivetrain">
+  <meta property="og:description" content="A four-motor VEX V5 drivetrain, step by step, with every part and hole position.">
+  <meta property="og:url" content="https://yl-loaf.github.io/forgecad-site/vex-drivetrain-cad.html">
+  <meta property="og:image" content="https://yl-loaf.github.io/forgecad-site/drivebase.jpg">
+  <meta property="og:image:alt" content="A four-motor VEX drivetrain in ForgeCAD">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png" sizes="any">
+  <link rel="icon" href="icon-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="links.js" defer></script>
+</head>
+<body>
+<header id="appbar">
+  <a class="brand" href="./"><img src="icon-small.svg" alt="">ForgeCAD</a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+<main class="guide">
+  <h1>How to CAD a VEX drivetrain</h1>
+  <p class="lead">Choose the wheels and gears first, build one side on a C-channel, then mirror it and join the two sides.</p>
+  <p>CAD means building the robot on a computer before you cut any metal. A drivetrain, or drivebase, is the part with the
+    wheels and motors, and it's the best place to start because everything else bolts onto it. This guide makes a four-motor
+    drivetrain with exact parts and hole numbers, so you can copy it in any CAD app.</p>
+  <figure>
+    <img src="drivebase.jpg" width="640" height="360" alt="A finished VEX drivetrain in ForgeCAD: two C-channel sides with gears and omni wheels, four motors inside, joined by two more C-channels">
+    <figcaption>The finished drivetrain in ForgeCAD.</figcaption>
+  </figure>
+
+  <h2>1. Decide before you draw</h2>
+  <ul>
+    <li><strong>Size:</strong> a V5 Robotics Competition robot must fit in an 18 × 18 × 18 inch box at the start. Leave room
+      for whatever sticks out in front of the wheels, like an intake.</li>
+    <li><strong>Motors:</strong> in the 2026–27 season the drivetrain's motors may add up to 55 W, so four 11 W motors (44 W)
+      are fine. The whole robot may use 88 W. These are rules R11 and R10 in the
+      <a href="https://manuals.vex.com/" target="_blank" rel="noopener">game manual</a>.</li>
+    <li><strong>Speed:</strong> this drivetrain uses blue 600 RPM cartridges, a 36-tooth gear on each motor, a 60-tooth gear
+      on each wheel and 3.25″ omni wheels. The wheels turn at 360 RPM, for a top speed of 61 inches per second. Try other
+      sizes in the <a href="https://yl-loaf.github.io/vex-path-planner/vex-drivetrain-speed-calculator.html">VEX drivetrain speed calculator</a>.</li>
+  </ul>
+
+  <h2>2. Check that the gears fit the holes</h2>
+  <p>This is the step people miss. VEX holes are half an inch apart, and two gears only mesh when their shafts are the right
+    distance from each other. Add the teeth of both gears and divide by 24 to get that distance in holes.</p>
+  <p>For 36 and 60 teeth that is 96 ÷ 24 = 4 holes, a whole number, so both shafts fit in one row of holes.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Gears</th><th>Distance</th><th>In one row of holes?</th></tr></thead>
+      <tbody>
+        <tr><td>36T and 36T</td><td>3 holes (1.5″)</td><td>Yes</td></tr>
+        <tr><td>36T and 48T</td><td>3.5 holes (1.75″)</td><td>No, it lands between two holes</td></tr>
+        <tr><td>36T and 60T</td><td>4 holes (2″)</td><td>Yes</td></tr>
+        <tr><td>36T and 72T</td><td>4.5 holes (2.25″)</td><td>No, it lands between two holes</td></tr>
+        <tr><td>48T and 60T</td><td>4.5 holes (2.25″)</td><td>No, it lands between two holes</td></tr>
+        <tr><td>48T and 72T</td><td>5 holes (2.5″)</td><td>Yes</td></tr>
+        <tr><td>60T and 60T</td><td>5 holes (2.5″)</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A pair that lands between holes can still work, with an idler gear or a shaft in a different row.</p>
+
+  <h2>3. Build one side</h2>
+  <figure>
+    <img src="drive-side.jpg" width="530" height="380" loading="lazy" alt="One side of the drivetrain lying flat: a C-channel with two motors below, and red gears and omni wheels on top">
+    <figcaption>One side, lying flat. The motors go on one face of the channel, the gears and wheels on the other.</figcaption>
+  </figure>
+  <p>Lay the C-channel flat and add the parts in this order. Positions are measured from one end of the channel.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Part</th><th>How many</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>1x2x1 C-channel, 25 holes (12.5″)</td><td>1</td><td>Everything mounts on it</td></tr>
+        <tr><td>V5 Smart Motor, blue cartridge</td><td>2</td><td>Shaft at 3.5″ and at 9″</td></tr>
+        <tr><td>Shaft, 2″</td><td>2</td><td>One in each motor</td></tr>
+        <tr><td>High strength gear, 36T</td><td>2</td><td>On the motor shafts</td></tr>
+        <tr><td>Bearing flat</td><td>2</td><td>At 1.5″ and at 11″, where the wheels go</td></tr>
+        <tr><td>Shaft, 2.5″</td><td>2</td><td>Through the bearing flats</td></tr>
+        <tr><td>High strength gear, 60T</td><td>2</td><td>On the wheel shafts, level with the 36T gears</td></tr>
+        <tr><td>Omni wheel, 3.25″</td><td>2</td><td>On the wheel shafts, outside the gears</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each motor shaft is 2 inches from its wheel shaft. That is the 4 holes from step 2.</p>
+  <p>The bearing flats matter. A shaft that spins in bare metal rubs and wobbles, so every spinning shaft goes through a
+    bearing flat.</p>
+  <p><strong>For a competition robot,</strong> add a second C-channel on the other side of the wheels, with a bearing flat for
+    each shaft and longer shafts to reach it. Then every wheel is held at both ends. VEX lists a drive shaft held at only one
+    point as a <a href="https://kb.vex.com/hc/en-us/articles/360035952771-Creating-a-V5-Drivetrain" target="_blank" rel="noopener">common mistake</a>
+    on holonomic drivetrains, and it bends shafts on any drivetrain.</p>
+
+  <h2>4. Mirror it and join the sides</h2>
+  <ol>
+    <li>Mirror the side, so the motors of both sides face each other inside the frame.</li>
+    <li>Join the two sides with a C-channel at the front and one at the back. In the picture they are 27 holes long.</li>
+    <li>Screw each one down with two screws at each end, so the frame can't fold into a diamond shape.</li>
+    <li>Leave a gap in the middle for tracking wheels if your code uses
+      <a href="https://yl-loaf.github.io/vex-path-planner/what-is-odometry-in-vex.html">odometry</a>.</li>
+  </ol>
+
+  <h2>5. Check it before you build</h2>
+  <ul>
+    <li><strong>Do any parts overlap?</strong> Look hardest at the wheels against the C-channel, and screw heads against gears.</li>
+    <li><strong>Does it fit the 18-inch box?</strong> Measure to the edge of the wheels, not the end of the metal.</li>
+    <li><strong>Does it drive straight?</strong> The motors on the two sides face opposite ways, so one side has to run in
+      reverse, in CAD and in your code.</li>
+    <li><strong>Is the weight low and near the middle?</strong> A robot with a high centre of gravity tips when it brakes.</li>
+  </ul>
+
+  <h2>Doing it in ForgeCAD</h2>
+  <p><a href="./">ForgeCAD</a> is a free CAD app made for VEX V5, and it runs in your browser. The parts are already in it, so
+    there is nothing to import.</p>
+  <ol>
+    <li>Open ForgeCAD and press <strong>Tutorial</strong>. Chapter 3 builds the side above with you, one part at a time.</li>
+    <li>In a hurry? On the <strong>Build</strong> tab, open <strong>More</strong> in the Create group, choose
+      <strong>Kits</strong> and add <strong>Drivebase (full)</strong>. That is the whole drivetrain in the first picture.</li>
+    <li>Watch the chips at the top left of the 3D view. They turn red when parts overlap, gears are the wrong distance apart or
+      a shaft has no bearing. The 18-inch box is checked at the bottom right.</li>
+    <li>On the <strong>Test</strong> tab, press <strong>Drive</strong>, then <strong>Start driving</strong>, and steer with W, A, S and D.</li>
+    <li>On the <strong>Share</strong> tab, <strong>BOM</strong> lists the parts to buy and the metal to cut, and
+      <strong>Instructions</strong> makes a step-by-step build guide.</li>
+  </ol>
+  <p>ForgeCAD checks the 88 W limit for the whole robot. The 55 W limit for the drivetrain is one to check yourself.</p>
+  <p class="get">
+    <a class="btn-primary" href="app/">Open ForgeCAD</a>
+    <a class="btn-line" href="./">What ForgeCAD can do</a>
+  </p>
+  <p>It works best in Chrome or Edge on a computer. Using Fusion 360 or Onshape instead? The steps are the same, and ForgeCAD
+    can export a STEP file that both of them open.</p>
+  <p class="meta">ForgeCAD is not affiliated with or endorsed by VEX Robotics.</p>
+</main>
+<footer>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="https://github.com/yl-loaf/forgecad-site/issues">Contact</a>
+</footer>
+</body>
+</html>

@@ -48,6 +48,21 @@ code { padding: 1px 5px; border-radius: 3px; background: var(--panel2); font-siz
 .btn-line:hover { background: var(--panel2); }
 .btn-primary:hover { background: var(--accent-hover); }
 
+/* guides: an article instead of panels */
+.guide h1 { margin-bottom: 4px; line-height: 1.2; }
+.guide .lead { margin: 0 0 14px; }
+.guide h2 { margin: 30px 0 6px; font-size: 20px; font-weight: 600; }
+.guide ul, .guide ol { padding-left: 1.3em; }
+.guide li { margin: 6px 0; }
+.guide figure { margin: 16px 0; }
+.guide figure img { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+.guide figcaption { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.guide .get { margin: 18px 0; }
+.table { overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.table th, .table td { padding: 8px 12px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table th { color: var(--muted); font-size: 13px; }
+
 .meta { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
 footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 0 24px; }
 footer a { color: var(--muted); margin: 0 8px; }
