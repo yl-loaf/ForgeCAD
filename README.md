@@ -2,7 +2,8 @@
 
 CAD for designing VEX V5 robots before you build them.
 
-- **In your browser:** https://yl-loaf.github.io/forgecad-site/
+- **Website:** https://yl-loaf.github.io/forgecad-site/
+- **In your browser, nothing to install:** https://yl-loaf.github.io/forgecad-site/app/
 - **For Windows:** the installer under [Releases](https://github.com/yl-loaf/forgecad-site/releases)
 - **Questions and problems:** [Issues](https://github.com/yl-loaf/forgecad-site/issues)
 
