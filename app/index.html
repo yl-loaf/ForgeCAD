@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://www.googleapis.com https://openidconnect.googleapis.com https://oauth2.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeCAD</title>
+  <meta name="description" content="CAD for VEX robots, in your browser." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="./assets/logo-CP1Fj9b1.png" />
+  <script type="module" crossorigin src="./assets/index-BozEKD4w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-vYcomY.css">
+</head>
+<body class="starting">
+  <div id="app">
+    <header id="appbar">
+      <button class="icon-btn" id="btn-menu" title="Menu: File, Edit, View, Window and Help" aria-label="Menu" aria-haspopup="menu"></button>
+      <button class="brand" id="brand" title="Home page: recent designs"><img src="./assets/logo-CP1Fj9b1.png" alt="" width="24" height="24" /><span>ForgeCAD</span></button>
+      <button class="icon-btn" id="btn-save" title="Save (Ctrl/Cmd+S). Right-click: Save As (Ctrl/Cmd+Shift+S)">Save</button>
+      <button class="icon-btn" id="btn-undo" title="Undo">Undo</button>
+      <button class="icon-btn" id="btn-redo" title="Redo">Redo</button>
+      <div id="modes"></div>
+      <div class="doc-title" id="doc-title">Untitled</div>
+      <div class="doc-where" id="doc-where"></div>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="btn-search" title="Global search: tools, parts and settings">Search</button>
+      <button class="icon-btn" id="btn-tutorial" title="Guided tutorial and class lessons (gear ratios, centre of gravity, engineering notebook)">Tutorial</button>
+      <button class="icon-btn" id="btn-settings" title="Settings">Settings</button>
+    </header>
+
+    <nav id="ribbon">
+      <div class="tabs">
+        <button class="tab active">DESIGN</button>
+        <button class="tab" id="tab-sketch">SKETCH</button>
+        <button class="tab" id="tab-assemble">ASSEMBLE</button>
+        <button class="tab" id="tab-simulate">SIMULATE</button>
+        <button class="tab" id="tab-document" title="Build instructions (Stage 8)">DOCUMENT</button>
+      </div>
+      <div class="tools">
+        <div class="group"><button class="tool active" id="tool-move">Move</button><button class="tool" id="tool-rotate">Rotate</button><button class="tool" id="tool-transform">Transform</button><button class="tool toggle active" id="tool-snap">Snap</button><div class="label">MODIFY</div></div>
+        <div class="group"><button class="tool" id="tool-sketch" title="Create a plastic part from a 2D sketch">New Sketch</button><button class="tool" id="tool-editsketch" title="Edit the sketch of the selected plastic part">Edit Sketch</button><button class="tool" id="tool-drill" title="Drill holes in the selected part">Drill</button><button class="tool" id="tool-boss" title="Boss / Pocket: add a round or rectangular block onto a face of a part, or cut a pocket into it">Boss</button><div class="label">CREATE</div></div>
+        <div class="group"><button class="tool" id="tool-asm" title="Joints, suggestions and mechanism bodies">Joints</button><button class="tool" id="tool-align" title="Align: seat one hole or face on another in one move">Align</button><button class="tool" id="tool-fasten">Fasten</button><button class="tool" id="tool-loosen">Loosen</button><button class="tool toggle" id="tool-mounts" title="Show mounting points">Mount points</button><div class="label">ASSEMBLE</div></div>
+        <div class="group"><button class="tool" id="tool-play" title="Start / resume the simulation">Play</button><button class="tool" id="tool-pause" title="Pause">Pause</button><button class="tool" id="tool-reset" title="Stop and restore the design">Reset</button><button class="tool" id="tool-sim" title="Motors, pneumatics and results">Simulate</button><div class="label">SIMULATE</div></div>
+        <div class="group"><button class="tool" id="tool-interference" title="Interference and range-of-motion checks">Interference</button><button class="tool" id="tool-mass" title="Mass, centre of gravity and tipping">Mass</button><button class="tool toggle" id="tool-checks">Checks</button><div class="label">INSPECT</div></div>
+        <div class="group"><button class="tool" id="tool-explode" title="Exploded view">Explode</button><button class="tool" id="tool-instructions" title="Step-by-step build instructions, PDF export">Instructions</button><button class="tool" id="tool-bom" title="Bill of materials, cut list, CSV export">BOM</button><button class="tool" id="tool-notebook">Notebook</button><button class="tool" id="tool-statscard" title="Robot stats card: a poster of your robot with its top speed, pushing force, weight, size and more, to share">Stats card</button><div class="label">DOCUMENT</div></div>
+        <div class="group"><button class="tool" id="tool-dup">Duplicate</button><button class="tool" id="tool-del">Delete</button><div class="label">EDIT</div></div>
+        <div class="group"><button class="tool" id="tool-fit">Fit</button><button class="tool has-ico" id="tool-measure" title="Measure (I): click two points or holes for the distance, holes apart, angle and clearance"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2" stroke="var(--accent)"/></svg><span class="lbl">Measure</span></button><div class="label">VIEW</div></div>
+        <div class="group"><button class="tool" id="tool-share3d">Share 3D view</button><button class="tool" id="tool-step">Export STEP</button><button class="tool" id="tool-stl">Export STL</button><div class="label">EXPORT</div></div>
+        <div class="group"><button class="tool" id="tool-render" title="Render studio: a picture of your robot with lighting looks, smoke, haze and a VEX field">Render</button><div class="label">RENDER</div></div>
+      </div>
+    </nav>
+
+    <main id="workspace">
+      <aside id="left">
+        <section class="panel" id="browser-panel">
+          <h3>Browser</h3>
+          <div id="tree"></div>
+        </section>
+        <section class="panel grow" id="library-panel">
+          <h3>Parts</h3>
+          <button id="btn-import-step" class="lib-import" title="Bring a robot or part from Fusion 360, Onshape or other CAD into this design (STEP, display only)">Import STEP file…</button>
+          <button id="btn-step-library" class="icon-btn" title="Use a folder of STEP files as a parts library (each file becomes a display-only library part)">Load STEP Folder</button>
+          <button id="btn-reset-library" class="icon-btn">Reset to Default Parts</button>
+          <button id="btn-import-models" class="icon-btn" title="Copy a folder of official VEX STEP models into ForgeCAD's model folder">Import Models</button>
+          <button id="btn-model-folder" class="icon-btn" title="Open the folder where ForgeCAD keeps official model files">Model Files</button>
+          <input id="lib-search" type="search" placeholder="Search parts..." />
+          <div id="lib-list"></div>
+        </section>
+      </aside>
+      <div id="viewport"></div>
+      <aside id="right">
+        <section class="panel" id="drill-panel"></section>
+        <section class="panel" id="align-panel"></section>
+        <section class="panel" id="loosen-panel"></section>
+        <section class="panel" id="asm-panel"></section>
+        <section class="panel" id="sim-panel"></section>
+        <section class="panel" id="col-panel"></section>
+        <section class="panel" id="mass-panel"></section>
+        <section class="panel" id="instr-panel"></section>
+        <section class="panel grow">
+          <h3>Properties</h3>
+          <div id="props"></div>
+        </section>
+      </aside>
+    </main>
+
+    <div id="timeline"></div>
+
+    <footer id="statusbar">
+      <span id="st-count">0 parts</span>
+      <span id="st-mass">0.0 g</span>
+      <span id="st-sel"></span>
+      <span id="st-warm" title="Converting official models in the background so placing them is instant"></span>
+      <button id="st-models" hidden></button>
+      <span class="spacer"></span>
+      <span id="st-hint">Drag a part from Parts into the 3D view to add it.</span>
+    </footer>
+  </div>
+
+  <div id="tutorial" class="hidden"></div>
+  <div id="modal" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+</body>
+</html>

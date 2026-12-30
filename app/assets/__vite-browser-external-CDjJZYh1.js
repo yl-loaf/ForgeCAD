@@ -1,0 +1,1 @@
+import{t as e}from"./opencascade-BQ28iEd8.js";var t=/* @__PURE__ */ e(((e,t)=>{t.exports={}}));export default t();
