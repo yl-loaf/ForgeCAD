@@ -1,10 +1,13 @@
 /* Same colour tokens as the app (src/renderer/styles.css): light Fusion-style by default, dark follows the system. */
+/* the app's font; tools/build-site.mjs copies it from src/renderer/fonts, where font.ts explains the size */
+@font-face { font-family: 'Alegreya Sans'; font-weight: 100 500; font-display: swap; size-adjust: 110%; src: url('fonts/alegreya-sans-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 600 900; font-display: swap; size-adjust: 110%; src: url('fonts/alegreya-sans-bold.woff2') format('woff2'); }
 :root {
   color-scheme: light dark;
   --bg: #e9ebee; --panel: #f7f8f9; --panel2: #e3e8ee; --panel3: #eef0f3; --line: #d2d6dc;
   --text: #2b2f34; --muted: #6c7480; --accent: #0696d7; --accent-hover: #26afea; --link: #0a7fc2;
   --chrome: #ffffff; --chrome-line: #d2d6dc; --sel: #d3ebf9; --sel-text: #0b3c5d;
-  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
