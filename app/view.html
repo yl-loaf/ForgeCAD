@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self'; style-src 'self'; connect-src https://forgecad-ca9a0-default-rtdb.asia-southeast1.firebasedatabase.app; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ForgeCAD robot</title>
+  <link rel="stylesheet" href="view.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="info" hidden><h1 id="name"></h1><div id="facts"></div><div id="until"></div><button id="tb">Parts list</button><div id="bom"></div></div>
+  <div id="help" hidden>Drag: rotate; Right-drag / Shift-drag: pan; Scroll / pinch: zoom; Double-click: reset<br>Made with <a href="../">ForgeCAD</a></div>
+  <div id="err" role="status">Opening the robot…</div>
+  <div id="model" hidden></div>
+  <script type="module" src="view.js"></script>
+</body>
+</html>
