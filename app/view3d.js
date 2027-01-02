@@ -53,20 +53,38 @@
   var queued = false, redraw = function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; draw() }) } }
   addEventListener('resize', redraw)
 
-  var pts = new Map(), last = null
-  cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey]); last = null })
-  cv.addEventListener('pointerup', function (e) { pts.delete(e.pointerId); last = null })
-  cv.addEventListener('pointercancel', function (e) { pts.delete(e.pointerId); last = null })
+  var pan = function (dx, dy) { var b = basis(), s = view.dist / cv.clientHeight * 2 * Math.tan(Math.PI / 12); for (var k = 0; k < 3; k++) view.t[k] += (-b.r[k] * dx + b.u[k] * dy) * s }
+  var reset = function () { view = JSON.parse(JSON.stringify(home)); redraw() }
+  // One finger turns the robot. Two pan and zoom at once, around the spot between them. Two quick taps reset the view.
+  var pts = new Map(), tap = null, tapped = null
+  cv.addEventListener('pointerdown', function (e) {
+    cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey])
+    tap = e.pointerType === 'touch' && pts.size === 1 ? [e.clientX, e.clientY, e.timeStamp] : null
+    if (!tap) tapped = null
+  })
+  cv.addEventListener('pointerup', function (e) {
+    pts.delete(e.pointerId)
+    if (!tap || e.timeStamp - tap[2] > 300) { tap = tapped = null; return }
+    if (tapped && tap[2] - tapped[2] < 350 && Math.hypot(tap[0] - tapped[0], tap[1] - tapped[1]) < 40) { tapped = null; reset() } else tapped = tap
+    tap = null
+  })
+  cv.addEventListener('pointercancel', function (e) { pts.delete(e.pointerId); tap = tapped = null })
   cv.addEventListener('contextmenu', function (e) { e.preventDefault() })
   cv.addEventListener('pointermove', function (e) {
     var p = pts.get(e.pointerId); if (!p) return
-    var dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY
-    if (pts.size === 2) { var a = Array.from(pts.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (last) view.dist = Math.min(rad * 20, Math.max(rad * 0.3, view.dist * last / d)); last = d }
-    else if (p[2]) { var b = basis(), s = view.dist / cv.clientHeight * 0.55; for (var k = 0; k < 3; k++) view.t[k] += (-b.r[k] * dx + b.u[k] * dy) * s }
+    if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 10) tap = tapped = null
+    var two = pts.size > 1 && Array.from(pts.values()).slice(0, 2), apart = function () { return Math.max(20, Math.hypot(two[0][0] - two[1][0], two[0][1] - two[1][1])) }
+    var was = two && apart(), dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY
+    if (two) {
+      if (two.indexOf(p) < 0) return
+      pan(dx / 2, dy / 2)
+      var box = cv.getBoundingClientRect(), x = (two[0][0] + two[1][0]) / 2 - box.left - box.width / 2, y = (two[0][1] + two[1][1]) / 2 - box.top - box.height / 2
+      pan(-x, -y); view.dist = Math.min(rad * 20, Math.max(rad * 0.3, view.dist * was / apart())); pan(x, y)
+    } else if (p[2]) pan(dx, dy)
     else { view.az -= dx * 0.008; view.el = Math.max(-1.5, Math.min(1.5, view.el + dy * 0.008)) }
     redraw()
   })
   cv.addEventListener('wheel', function (e) { e.preventDefault(); view.dist = Math.min(rad * 20, Math.max(rad * 0.3, view.dist * Math.exp(e.deltaY * 0.001))); redraw() }, { passive: false })
-  cv.addEventListener('dblclick', function () { view = JSON.parse(JSON.stringify(home)); redraw() })
+  cv.addEventListener('dblclick', reset)
   draw()
 })().catch(function (e) { var el = document.getElementById('err'); el.style.display = 'flex'; el.textContent = 'Could not open the model: ' + e.message })
